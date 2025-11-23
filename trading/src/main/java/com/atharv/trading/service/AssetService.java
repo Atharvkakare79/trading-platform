@@ -1,0 +1,24 @@
+package com.atharv.trading.service;
+
+import com.atharv.trading.model.Asset;
+import com.atharv.trading.model.Coin;
+import com.atharv.trading.model.User;
+
+import java.util.List;
+
+public interface AssetService {
+
+    Asset createAsset(User user, Coin coin, double quantity);
+
+    Asset getAssetById(Long assetId) throws Exception;
+
+    Asset getAssetByUserAndId(Long userId,Long assetId);
+
+    List<Asset> getUsersAssets(Long userId);
+
+    Asset updateAsset(Long assetId,double quantity) throws Exception;
+
+    Asset findAssetByUserIdAndCoinId(Long userId,String coinId);
+
+    void deleteAsset(Long assetId);
+}
